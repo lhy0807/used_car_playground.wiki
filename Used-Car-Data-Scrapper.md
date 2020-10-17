@@ -8,7 +8,18 @@ Other operating systems may also work, but those have not been tested yet.
 
 # Installation for Scrapy
 
-# Installation for MongoDB
+The following tutorial is a condensed version of Scrapy [official documentation](https://docs.scrapy.org/en/latest/intro/install.html)
+
+## Option #1 Installing Scrapy using conda
+
+`conda install -c conda-forge scrapy`
+
+## Option #2 Installing Scrapy using pip
+
+`pip install Scrapy`
+
+
+# Installation for MongoDB on local machine (If you need one)
 
 The following tutorial is a condensed version of MongoDB [official documentation](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/).
 
@@ -43,8 +54,54 @@ Create the list file /etc/apt/sources.list.d/mongodb-org-4.4.list for your versi
 
 ## Run MongoDB
 
+`sudo systemctl start mongod`
+
+or
+
 `sudo service mongod start`
+
+You can optionally ensure that MongoDB will start following a system reboot by issuing the following command:
+
+`sudo systemctl enable mongod`
 
 ## Verify that you can use MongoDB
 
 `mongo`
+
+# Setup MongoDB for Used Car Data Scrapper
+
+## Create MongoDB database for used car data
+
+We want to create a database called "usedcar". Execute following command in MongoDB CLI.
+
+`>use usedcar`
+
+Use the following command to check if you successfully created the database
+
+`>db`
+
+`usedcar`
+
+Create a Collection
+
+`>db.createCollection("cargurus")`
+
+## Pass in MongoDB login credential
+
+Navigate to setting.py under usedcar directory. Find defined variable, it should be something like
+
+`MONGO_URI = atlas`
+
+change atlas to your MongoDB connection URI, such as 
+
+`'mongodb://localhost:27017'`
+
+## Run the scrapper
+
+Your can run the scrapper now!
+
+Type the following command
+
+`scrapy crawl usedcar`
+
+Data would be feed into your MongoDB
