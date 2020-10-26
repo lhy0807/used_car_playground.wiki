@@ -47,7 +47,7 @@ Currently, we have our data analysis module in **save_geojson.py**. Running this
 
 `python save_geojson.py`
 
-Now, you should be running Flask webapp successfully
+Now, you should run Flask webapp successfully
 
 `python main.py`
 
